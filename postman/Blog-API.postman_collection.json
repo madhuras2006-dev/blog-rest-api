@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "Blog REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Getting Started with Express\",\n  \"content\": \"Express is a minimal web framework for Node.js.\",\n  \"author\": \"Asha\",\n  \"category\": \"Tech\"\n}" },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    { "name": "Get All Posts", "request": { "method": "GET", "url": "{{baseUrl}}/posts" } },
+    { "name": "Get All Posts (search + filter + pagination)", "request": { "method": "GET", "url": "{{baseUrl}}/posts?search=express&category=tech&page=1&limit=5&sort=desc" } },
+    { "name": "Get Single Post", "request": { "method": "GET", "url": "{{baseUrl}}/posts/1" } },
+    { "name": "Get Single Post (404)", "request": { "method": "GET", "url": "{{baseUrl}}/posts/9999" } },
+    {
+      "name": "Update Post",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Title\",\n  \"category\": \"Backend\"\n}" },
+        "url": "{{baseUrl}}/posts/1"
+      }
+    },
+    {
+      "name": "Create Post (validation error 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"\"\n}" },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    { "name": "Delete Post", "request": { "method": "DELETE", "url": "{{baseUrl}}/posts/1" } }
+  ]
+}
